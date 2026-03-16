@@ -27,9 +27,9 @@ let timerWarn = null,
     fillContainerPermission,
     clickCountPermission;
 
-sliderBank.activate(timeScatter, 1, 200, 1800, 512, 1);
-sliderBank.activate(maxTimeStart, 1, 0, 2000, 350, 1);
-sliderBank.activate(maxScatterLength, 1, 0, 1000, 500, 1);
+sliderBank.activate('single', timeScatter, 200, 1800, 512, 1);
+sliderBank.activate('single', maxTimeStart, 0, 2000, 350, 1);
+sliderBank.activate('single', maxScatterLength, 0, 1000, 500, 1);
 
 initialContainer(initContSize);
 

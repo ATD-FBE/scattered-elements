@@ -7,15 +7,15 @@ const sliderBank = {
 };
 
 function activate(...args) {
-    const type = args[1];
+    const type = args[0]; // Type of slider
 
-    args.splice(1, 1);
+    args.splice(0, 1); // Аргументы для функций
 
     switch (type) {
-        case 1:
+        case 'single':
             useSingleSlider(...args);
             break;
-        case 2:
+        case 'range':
             useRangeSlider(...args);
             break;
         default:
@@ -62,6 +62,8 @@ function activate(...args) {
             valueOutput.className = 'value-output';
             valueOutput.hidden = true;
             marker.append(valueOutput);
+        } else {
+            marker.innerHTML = '';
         }
 
         sliderElem.ondragstart = () => false;
@@ -73,7 +75,7 @@ function activate(...args) {
             if (event.target != marker) return;
             if (sliderElem.hasAttribute('data-disabled')) return;
 
-            if (valueOutput) {
+            if (showValue) {
                 clearTimeout(showValueTimer);
 
                 valueOutput.hidden = false;
@@ -114,7 +116,7 @@ function activate(...args) {
                     marker.style.left = x + 'px';
 
                     sliderElem.setAttribute('data-value', value);
-                    if (valueOutput) {
+                    if (showValue) {
                         valueOutput.innerHTML = sliderElem.dataset.value;
                         valueOutput.style.left = marker.offsetWidth / 2 - valueOutput.offsetWidth / 2 + 'px';
                     }
@@ -129,7 +131,7 @@ function activate(...args) {
                 marker.removeEventListener('pointermove', moveMarker);
                 marker.removeEventListener('pointerup', releaseMarker);
 
-                if (valueOutput) showValueTimer = setTimeout(() => valueOutput.hidden = true, SHOW_VALUE_TIME_DELAY);
+                if (showValue) showValueTimer = setTimeout(() => valueOutput.hidden = true, SHOW_VALUE_TIME_DELAY);
             }
         }
 
@@ -341,6 +343,7 @@ function disable(...sliders) {
         sliderElem.style.background = '#dddddd';
 
         const markers = sliderElem.querySelectorAll('.thumb');
+
         for (let marker of markers) {
             marker.style.backgroundColor = '#979797';
             marker.style.cursor = 'not-allowed';
@@ -362,6 +365,7 @@ function enable(...sliders) {
         sliderElem.style.background = sliderElem.dataset.bandColor;
 
         const markers = sliderElem.querySelectorAll('.thumb');
+
         for (let marker of markers) {
             marker.style.backgroundColor = sliderElem.dataset.markerColor;
             marker.style.cursor = 'pointer';
